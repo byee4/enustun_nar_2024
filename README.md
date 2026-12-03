@@ -36,7 +36,7 @@ Scripts and notebooks for the ChmC (PhiPA3 gp61) eCLIP analysis in:
 
 ## Tools
 
-From the logs and outputs: eCLIP pipeline 0.7.1 (`/projects/ps-yeolab4/software/eclip/0.7.1`, toil 3.15.0a1; adapter FASTAs from the 0.7.0 examples), cutadapt 1.14, STAR 2.7.6a (BAM `@PG`), RepBase 18.05 repeat index, CLIPper (version not recorded), eclipidrmergepeaks 0.1.1 (toil 3.15.0a1), featureCounts 1.5.3, HOMER (`module load homer`, version not recorded). Notebooks ran in the `python3essential` environment (python3essential-1.2.1, Python 3.10, for `Figure4B.ipynb`); `plot_metagene.ipynb` needs pybedtools, pyBigWig (via `density.py`), matplotlib_venn and ipywidgets. The Methods name CLIPper and IDR but give no versions.
+From the logs and outputs: eCLIP pipeline 0.7.1 (`/projects/ps-yeolab4/software/eclip/0.7.1`, toil 3.15.0a1; adapter FASTAs from the 0.7.0 examples), cutadapt 1.14, STAR 2.7.6a (BAM `@PG`), RepBase 18.05 repeat index, CLIPper (version not recorded), eclipidrmergepeaks 0.1.1 (toil 3.15.0a1), featureCounts 1.5.3, HOMER (`module load homer`, version not recorded). Notebooks ran in the `python3essential` environment (python3essential-1.2.1, Python 3.10, for `Figure4B.ipynb`); `plot_metagene.ipynb` needs pybedtools, pyBigWig (via `density.py`), matplotlib_venn and ipywidgets. The Methods name CLIPper and IDR but give no versions. The run folders' version marker files read `ECLIP_pseudomonas_aeruginosa_phage_VERSION-0.7.0` and `IDR_unique_mapping_only_VERSION-0.1.0`, while both run logs resolve the workflow CWL files from the `eclip/0.7.1` and `eclipidrmergepeaks/0.1.1` installs; the versions above are the installs the logs show were run.
 
 ## Co-author analyses (not included)
 
