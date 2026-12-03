@@ -1,0 +1,49 @@
+#!/usr/bin/env eCLIP_full_IDR_pipeline_2inputs_scatter
+
+chrom_sizes: 
+  class: File
+  path: /home/bay001/projects/stefan_eray_20221012/permanent_data/from_corbettlab/Pa_PA01_PhiPA3_combined/chrNameLength.txt
+species: PaPA01PhiPA3combined
+samples:
+  - 
+    - name: SA_gp61-sfGFP_rep1
+      ip_bam: 
+        class: File
+        path: /home/bay001/projects/stefan_eray_20221012/permanent_data/pseudomonas_aeruginosa_phage/results/PaPA01PhiPA3.SA_gp61-sfGFP_IP_1.umi.r1.fq.genome-mappedSoSo.rmDupSo.bam
+      input_bam:
+        class: File
+        path: /home/bay001/projects/stefan_eray_20221012/permanent_data/pseudomonas_aeruginosa_phage/results/PaPA01PhiPA3.SA_gp61-sfGFP_IN_1.umi.r1.fq.genome-mappedSoSo.rmDupSo.bam
+      peak_clusters:
+        class: File
+        path: /home/bay001/projects/stefan_eray_20221012/permanent_data/pseudomonas_aeruginosa_phage/results/PaPA01PhiPA3.SA_gp61-sfGFP_IP_1.umi.r1.fq.genome-mappedSoSo.rmDupSo.peakClusters.normed.compressed.bed
+    - name: SA_gp61-sfGFP_rep2
+      ip_bam: 
+        class: File
+        path: /home/bay001/projects/stefan_eray_20221012/permanent_data/pseudomonas_aeruginosa_phage/results/PaPA01PhiPA3.SA_gp61-sfGFP_IP_2.umi.r1.fq.genome-mappedSoSo.rmDupSo.bam
+      input_bam:
+        class: File
+        path: /home/bay001/projects/stefan_eray_20221012/permanent_data/pseudomonas_aeruginosa_phage/results/PaPA01PhiPA3.SA_gp61-sfGFP_IN_2.umi.r1.fq.genome-mappedSoSo.rmDupSo.bam
+      peak_clusters:
+        class: File
+        path: /home/bay001/projects/stefan_eray_20221012/permanent_data/pseudomonas_aeruginosa_phage/results/PaPA01PhiPA3.SA_gp61-sfGFP_IP_2.umi.r1.fq.genome-mappedSoSo.rmDupSo.peakClusters.normed.compressed.bed
+  - 
+    - name: SA_sfGFP_rep1
+      ip_bam: 
+        class: File
+        path: /home/bay001/projects/stefan_eray_20221012/permanent_data/pseudomonas_aeruginosa_phage/results/PaPA01PhiPA3.SA_sfGFP_IP_1.umi.r1.fq.genome-mappedSoSo.rmDupSo.bam
+      input_bam:
+        class: File
+        path: /home/bay001/projects/stefan_eray_20221012/permanent_data/pseudomonas_aeruginosa_phage/results/PaPA01PhiPA3.SA_sfGFP_IN_1.umi.r1.fq.genome-mappedSoSo.rmDupSo.bam
+      peak_clusters:
+        class: File
+        path: /home/bay001/projects/stefan_eray_20221012/permanent_data/pseudomonas_aeruginosa_phage/results/PaPA01PhiPA3.SA_sfGFP_IP_1.umi.r1.fq.genome-mappedSoSo.rmDupSo.peakClusters.normed.compressed.bed
+    - name: SA_sfGFP_rep2
+      ip_bam: 
+        class: File
+        path: /home/bay001/projects/stefan_eray_20221012/permanent_data/pseudomonas_aeruginosa_phage/results/PaPA01PhiPA3.SA_sfGFP_IP_2.umi.r1.fq.genome-mappedSoSo.rmDupSo.bam
+      input_bam:
+        class: File
+        path: /home/bay001/projects/stefan_eray_20221012/permanent_data/pseudomonas_aeruginosa_phage/results/PaPA01PhiPA3.SA_sfGFP_IN_2.umi.r1.fq.genome-mappedSoSo.rmDupSo.bam
+      peak_clusters:
+        class: File
+        path: /home/bay001/projects/stefan_eray_20221012/permanent_data/pseudomonas_aeruginosa_phage/results/PaPA01PhiPA3.SA_sfGFP_IP_2.umi.r1.fq.genome-mappedSoSo.rmDupSo.peakClusters.normed.compressed.bed

@@ -1,0 +1,98 @@
+#!/usr/bin/env eCLIP_singleend
+
+### eCLIP_singleend ###
+### wf_get_peaks_scatter_se.cwl ###
+
+dataset: "PaPA01PhiPA3"
+
+species: PaPA01PhiPA3combined
+
+chrom_sizes:
+  class: File
+  path: /home/bay001/projects/stefan_eray_20221012/permanent_data/from_corbettlab/Pa_PA01_PhiPA3_combined/chrNameLength.txt
+
+speciesGenomeDir:
+  class: Directory
+  path: /home/bay001/projects/stefan_eray_20221012/permanent_data/from_corbettlab/Pa_PA01_PhiPA3_combined/
+
+repeatElementGenomeDir:
+  class: Directory
+  path: /projects/ps-yeolab3/bay001/annotations/RepBase18.05/star_2_7_repbase_fixed/
+
+samples:
+  - 
+    - ip_read:
+      name: SA_gp61-sfGFP_IP_1
+      read1:
+        class: File
+        path: /projects/ps-yeolab4/seqdata/20221012_stefan_stamp/igm-storage2.ucsd.edu/221010_A00953_0636_BHNW3JDRX2/Lane2/SA_gp61-sfGFP_IP_1_S11_L002_R1_001.fastq.gz
+      adapters:
+        class: File
+        path: /projects/ps-yeolab4/software/eclip/0.7.0/examples/inputs/InvRNA1_adapters.fasta
+
+    - input_read:
+      name: SA_gp61-sfGFP_IN_1
+      read1:
+        class: File
+        path: /projects/ps-yeolab4/seqdata/20221012_stefan_stamp/igm-storage2.ucsd.edu/221010_A00953_0636_BHNW3JDRX2/Lane2/SA_gp61-sfGFP_IN_1_S7_L002_R1_001.fastq.gz
+      adapters:
+        class: File
+        path: /projects/ps-yeolab4/software/eclip/0.7.0/examples/inputs/InvRiL19_adapters.fasta
+  - 
+    - ip_read:
+      name: SA_gp61-sfGFP_IP_2
+      read1:
+        class: File
+        path: /projects/ps-yeolab4/seqdata/20221012_stefan_stamp/igm-storage2.ucsd.edu/221010_A00953_0636_BHNW3JDRX2/Lane2/SA_gp61-sfGFP_IP_2_S9_L002_R1_001.fastq.gz
+      adapters:
+        class: File
+        path: /projects/ps-yeolab4/software/eclip/0.7.0/examples/inputs/InvRNA1_adapters.fasta
+
+    - input_read:
+      name: SA_gp61-sfGFP_IN_2
+      read1:
+        class: File
+        path: /projects/ps-yeolab4/seqdata/20221012_stefan_stamp/igm-storage2.ucsd.edu/221010_A00953_0636_BHNW3JDRX2/Lane2/SA_gp61-sfGFP_IN_2_S5_L002_R1_001.fastq.gz
+      adapters:
+        class: File
+        path: /projects/ps-yeolab4/software/eclip/0.7.0/examples/inputs/InvRiL19_adapters.fasta
+  - 
+    - ip_read:
+      name: SA_sfGFP_IP_1
+      read1:
+        class: File
+        path: /projects/ps-yeolab4/seqdata/20221012_stefan_stamp/igm-storage2.ucsd.edu/221010_A00953_0636_BHNW3JDRX2/Lane2/SA_sfGFP_IP_1_S8_L002_R1_001.fastq.gz
+      adapters:
+        class: File
+        path: /projects/ps-yeolab4/software/eclip/0.7.0/examples/inputs/InvRNA1_adapters.fasta
+
+    - input_read:
+      name: SA_sfGFP_IN_1
+      read1:
+        class: File
+        path: /projects/ps-yeolab4/seqdata/20221012_stefan_stamp/igm-storage2.ucsd.edu/221010_A00953_0636_BHNW3JDRX2/Lane2/SA_sfGFP_IN_1_S4_L002_R1_001.fastq.gz
+      adapters:
+        class: File
+        path: /projects/ps-yeolab4/software/eclip/0.7.0/examples/inputs/InvRiL19_adapters.fasta
+  - 
+    - ip_read:
+      name: SA_sfGFP_IP_2
+      read1:
+        class: File
+        path: /projects/ps-yeolab4/seqdata/20221012_stefan_stamp/igm-storage2.ucsd.edu/221010_A00953_0636_BHNW3JDRX2/Lane2/SA_sfGFP_IP_2_S10_L002_R1_001.fastq.gz
+      adapters:
+        class: File
+        path: /projects/ps-yeolab4/software/eclip/0.7.0/examples/inputs/InvRNA1_adapters.fasta
+
+    - input_read:
+      name: SA_sfGFP_IN_2
+      read1:
+        class: File
+        path: /projects/ps-yeolab4/seqdata/20221012_stefan_stamp/igm-storage2.ucsd.edu/221010_A00953_0636_BHNW3JDRX2/Lane2/SA_sfGFP_IN_2_S6_L002_R1_001.fastq.gz
+      adapters:
+        class: File
+        path: /projects/ps-yeolab4/software/eclip/0.7.0/examples/inputs/InvRiL19_adapters.fasta
+blacklist_file:
+  class: File
+  path: /projects/ps-yeolab4/software/eclip/0.7.0/examples/inputs/eCLIP_blacklistregions.noregion.bed
+
