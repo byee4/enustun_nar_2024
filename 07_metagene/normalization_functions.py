@@ -131,19 +131,22 @@ def normalize_and_per_region_subtract(density_df, input_density_df,
 
 
 def get_abs_sum(row, min_read):
-    """
-    Returns the absolute sum after adding a min_read
-    (or subtracting if the initial value is negative)
+    """Return the absolute row sum adjusted by a per-value pseudocount.
 
     Parameters
     ----------
-    row
+    row : pandas.Series
+        Numeric density values; missing values are ignored.
     min_read : float
-        value of
+        Pseudocount added once per nonmissing value after taking absolute
+        values (equivalent to subtracting it from each negative value first).
 
     Returns
     -------
-
+    float
+        Sum of absolute values plus min_read times the number of present
+        values. Returns 1 with a warning when this adjusted sum is nonpositive,
+        including an empty/all-missing row, to avoid a zero denominator.
     """
     summed = row.abs().sum() + min_read*len(row.dropna())
     if summed == 0: # every value is zero AND either: everything is NaN OR pseudocount/min_read is zero
@@ -250,28 +253,23 @@ def get_means_and_sems_with_merged(df, conf=0.95):
 
 
 def get_means_and_sems(df, conf=0.95):
-    """
-    Sets the means and standard error values after outlier
-    removal. Replaces remove_outliers.
+    """Summarize each position after removing symmetric density outliers.
 
     Parameters
     ----------
     df : pandas.DataFrame
-        table of densities or values
+        Rows are events and columns are positions; missing values are ignored.
+        The caller's frame is not modified.
     conf : float
-        keep {conf}% of densities present at every given position
+        Fraction retained at each position. Each sorted tail loses
+        ``int(n * (1 - conf) / 2)`` values; 1 retains all nonmissing events.
 
     Returns
     -------
-
-    means : list
-        mean value for each position in the dataframe df
-    sems : list
-        standard error of the mean
-    std_deviation: list
-        standard deviation of the mean
-    None : None
-        used to be a merged dataframe, bt merging slows stuff down
+    tuple
+        Lists of means, standard errors, and sample standard deviations in
+        column order, followed by None (the retired merged-frame result).
+        This implementation uses the pandas 1.x DataFrame.iteritems API.
     """
 
     means = []
