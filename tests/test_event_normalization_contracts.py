@@ -51,10 +51,40 @@ def test_absolute_sum_adds_pseudocount_per_present_value(
     assert api.get_abs_sum(pd.Series(values), pseudocount) == expected
 
 
+@pytest.mark.parametrize("replacement", [None, -1, 5.5])
+def test_mask_fills_only_missing_values(api, replacement):
+    frame = pd.DataFrame({"z": [2.0, np.nan, -3.0], "a": [np.nan, 0.0, 4.0]})
+    original = frame.copy(deep=True)
+    fill = 0 if replacement is None else replacement
+    actual = api.mask(frame) if replacement is None else api.mask(frame, replacement)
+    expected = pd.DataFrame({"z": [2.0, fill, -3.0], "a": [fill, 0.0, 4.0]})
+    assert_frame_equal(actual, expected)
+    assert_frame_equal(frame, original)
+
+
 legacy_only = pytest.mark.skipif(
     int(pd.__version__.split(".")[0]) >= 2,
     reason="The original DataFrame.iteritems API is exercised by the separate pandas 1.x CI job",
 )
+
+
+@legacy_only
+@pytest.mark.parametrize(
+    "percent,bottom,top",
+    [(25, [1.0, 10.0], [9.0, 40.0]),
+     (50, [2.0, 15.0], [8.0, 35.0]),
+     (100, [5.0, 25.0], [5.0, 25.0])],
+)
+def test_tail_medians_use_percent_units_and_present_rows(api, percent, bottom, top):
+    frame = pd.DataFrame({"z": [9.0, 1.0, 7.0, 3.0, np.nan],
+                          "a": [40.0, 10.0, np.nan, 20.0, 30.0]})
+    original = frame.copy(deep=True)
+    actual_bottom, actual_top = api.median_bottom_top_values_from_dataframe(
+        frame, bottom_percent=percent, top_percent=percent
+    )
+    assert actual_bottom == pytest.approx(bottom)
+    assert actual_top == pytest.approx(top)
+    assert_frame_equal(frame, original)
 
 
 @legacy_only

@@ -45,10 +45,14 @@ def mask(density_df, fillna=0):
     Parameters
     ----------
     density_df : pandas.DataFrame
+        Numeric density values, potentially containing missing entries.
+    fillna : number, default 0
+        Value to substitute for each missing entry.
 
     Returns
     -------
     masked_df : pandas.DataFrame
+        Filled copy retaining existing values and row/column labels.
     """
 
     return density_df.fillna(fillna)
@@ -302,7 +306,8 @@ def median_bottom_top_values_from_dataframe(df, bottom_percent=0.5, top_percent=
 
     Parameters
     ----------
-    df
+    df : pandas.DataFrame
+        Numeric columns; missing entries are omitted before sorting each column.
     bottom_percent: float
         bottom percent to take median of
         (taking the median of the bottom 25% would be bottom_percent=25)
@@ -313,7 +318,9 @@ def median_bottom_top_values_from_dataframe(df, bottom_percent=0.5, top_percent=
     Returns
     -------
     bottom_values : list
+        Medians of the selected bottom tails, in column order.
     top_values : list
+        Medians of the selected top tails, in column order.
     """
     bottom_values = []
     top_values = []
